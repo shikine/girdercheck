@@ -698,7 +698,7 @@ function MiniLegend({ color, label }) {
 
 function DiagramPanel({ title, subtitle, footer, children }) {
   return (
-    <div style={{ border: "1px solid var(--border)", borderRadius: 8, background: "var(--panel-bg)", padding: 14 }}>
+    <div className="wj-diagram-panel" style={{ border: "1px solid var(--border)", borderRadius: 8, background: "var(--panel-bg)", padding: 14 }}>
       <div style={{ marginBottom: 10 }}>
         <div style={{ fontWeight: 900, fontSize: 15 }}>{title}</div>
         {subtitle ? <div style={{ color: "#65758b", fontSize: 12, marginTop: 2 }}>{subtitle}</div> : null}
@@ -843,33 +843,33 @@ function StructuralDiagrams({ result, b, h, speciesLabel, spanM, pitchMm, deadLo
   const stressPts = pts.map((p) => ({ x: x0 + p.xn * Lpx, y: 80 + (p.stress / maxStress) * 78 }));
 
   return (
-    <div style={{ border: "1px solid var(--border)", borderRadius: 8, background: "var(--diagram-bg)", padding: 16 }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
+    <div className="wj-structural-diagrams" style={{ border: "1px solid var(--border)", borderRadius: 8, background: "var(--diagram-bg)", padding: 16 }}>
+      <div className="wj-diagram-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: 12, flexWrap: "wrap", marginBottom: 16 }}>
         <div>
-          <div style={{ fontSize: 20, fontWeight: 900 }}>譴√Δ繝・Ν繝ｻ蠢懷鴨蝗ｳ</div>
+          <div style={{ fontSize: 20, fontWeight: 900 }}>梁モデル・応力図</div>
           <div style={{ marginTop: 4, color: "var(--muted)", fontSize: 12 }}>端部条件と荷重条件を有限要素モデルで簡易計算します。図は形状理解用に拡大しています。</div>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <span style={pillStyle("#f0f7ff", "#1f5da8")}>q = {round(qNm, 1)} N/m</span>
           <span style={pillStyle("var(--subtle-bg)", "var(--text-soft)")}>L = {round(spanM, 2)} m</span>
-          <span style={pillStyle("var(--subtle-bg)", "var(--text-soft)")}>{supportTypes[result.leftSupport]?.label || "蟾ｦ遶ｯ"} - {supportTypes[result.rightSupport]?.label || "蜿ｳ遶ｯ"}</span>
+          <span style={pillStyle("var(--subtle-bg)", "var(--text-soft)")}>{supportTypes[result.leftSupport]?.label || "左端"} - {supportTypes[result.rightSupport]?.label || "右端"}</span>
           <span style={pillStyle("var(--subtle-bg)", "var(--text-soft)")}>{round(b, 0)} x {round(h, 0)} mm</span>
         </div>
       </div>
 
       <div style={{ display: "grid", gap: 14 }}>
-        <DiagramPanel title="1. 譴√Δ繝・Ν" subtitle="遶ｯ驛ｨ譚｡莉ｶ縲∫ｭ牙・蟶・差驥阪∝渚蜉帙√せ繝代Φ">
-          <svg viewBox="0 0 900 240" style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label="譴√Δ繝・Ν">
+        <DiagramPanel title="1. 梁モデル" subtitle="端部条件、等分布荷重、追加荷重、スパン">
+          <svg viewBox="0 0 900 240" style={{ width: "100%", height: "auto", display: "block" }} role="img" aria-label="梁モデル">
             <defs>
               <pattern id="hatch" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(45)">
                 <line x1="0" y1="0" x2="0" y2="8" stroke="#c6d0dc" strokeWidth="2" />
               </pattern>
             </defs>
-            <text x="450" y="24" textAnchor="middle" fontSize="15" fontWeight="800" fill="#1f5da8">遲牙・蟶・差驥・q = {round(qNm, 1)} N/m</text>
+            <text x="450" y="24" textAnchor="middle" fontSize="15" fontWeight="800" fill="#1f5da8">等分布荷重 q = {round(qNm, 1)} N/m</text>
             {arrows}
             <ExtraLoadGraphics loads={extraLoads} x0={x0} x1={x1} beamLeftY={beamLeftY} beamRightY={beamRightY} spanM={spanM} />
             <line x1={x0} y1={beamLeftY} x2={x1} y2={beamRightY} stroke="#344256" strokeWidth="18" strokeLinecap="round" />
-            <text x="450" y={Math.min(beamLeftY, beamRightY) - 18} textAnchor="middle" fontSize="13" fontWeight="800" fill="#344256">蟆乗｢∵妙髱｢ {round(b, 0)} x {round(h, 0)} mm / {speciesLabel}</text>
+            <text x="450" y={Math.min(beamLeftY, beamRightY) - 18} textAnchor="middle" fontSize="13" fontWeight="800" fill="#344256">梁断面 {round(b, 0)} x {round(h, 0)} mm / {speciesLabel}</text>
             <SupportSymbol type={result.leftSupport} x={x0} y={beamLeftY + 8} side="left" />
             <SupportSymbol type={result.rightSupport} x={x1} y={beamRightY + 8} side="right" />
             <text x={x0} y="214" textAnchor="middle" fontSize="12" fontWeight="800" fill="#4d5c70">R = {round(result.leftReaction / 1000, 2)} kN / M = {round(result.leftMomentReaction / 1000000, 2)} kN m</text>
@@ -907,7 +907,7 @@ function StructuralDiagrams({ result, b, h, speciesLabel, spanM, pitchMm, deadLo
               <text x={x1 - 34} y="158" fontSize="13" fontWeight="900" fill="#047857">-V</text>
             </svg>
           </DiagramPanel>
-          <DiagramPanel title="5. 譖ｲ縺貞ｿ懷鴨蠎ｦ蝗ｳ" subtitle="荳顔ｫｯ蝨ｧ邵ｮ繝ｻ荳狗ｫｯ蠑募ｼｵ縺ｮ繧､繝｡繝ｼ繧ｸ" footer={`譛螟ｧ譖ｲ縺貞ｿ懷鴨蠎ｦ = ${round(result.bendingStress, 2)} N/mm2 / 險ｱ螳ｹ ${round(result.Fb, 1)} N/mm2`}>
+          <DiagramPanel title="5. 曲げ応力度図" subtitle="上端圧縮・下端引張のイメージ" footer={`最大曲げ応力度 = ${round(result.bendingStress, 2)} N/mm2 / 許容 ${round(result.Fb, 1)} N/mm2`}>
             <svg viewBox="0 0 900 210" style={{ width: "100%", height: "auto", display: "block" }}>
               <line x1={x0} y1="80" x2={x1} y2="80" stroke="#94a3b8" strokeWidth="2" />
               <path d={`M ${x0} 80 L ${svgPolyline(stressPts)} L ${x1} 80 Z`} fill="rgba(239,68,68,.12)" />
@@ -916,9 +916,9 @@ function StructuralDiagrams({ result, b, h, speciesLabel, spanM, pitchMm, deadLo
               <line x1="450" y1="48" x2="450" y2="124" stroke="#344256" strokeWidth="2" />
               <polygon points="450,48 416,86 450,124" fill="rgba(59,130,246,.18)" stroke="#2563eb" strokeWidth="2" />
               <polygon points="450,48 484,86 450,124" fill="rgba(239,68,68,.16)" stroke="#ef4444" strokeWidth="2" />
-              <text x="450" y="32" textAnchor="middle" fontSize="12" fontWeight="900" fill="#344256">譁ｭ髱｢蜀・ｿ懷鴨蠎ｦ</text>
-              <text x="393" y="90" fontSize="11" fontWeight="800" fill="#2563eb">蝨ｧ邵ｮ</text>
-              <text x="470" y="90" fontSize="11" fontWeight="800" fill="#ef4444">蠑募ｼｵ</text>
+              <text x="450" y="32" textAnchor="middle" fontSize="12" fontWeight="900" fill="#344256">断面内応力度</text>
+              <text x="393" y="90" fontSize="11" fontWeight="800" fill="#2563eb">圧縮</text>
+              <text x="470" y="90" fontSize="11" fontWeight="800" fill="#ef4444">引張</text>
             </svg>
           </DiagramPanel>
         </div>
@@ -944,7 +944,7 @@ function StructuralDiagrams({ result, b, h, speciesLabel, spanM, pitchMm, deadLo
 }
 
 function pillStyle(background, color) {
-  return { borderRadius: 999, background, color, padding: "6px 10px", fontSize: 12, fontWeight: 800 };
+  return { borderRadius: 999, background, color, padding: "6px 10px", fontSize: 12, fontWeight: 800, lineHeight: 1.2 };
 }
 
 function AppCss() {
@@ -1001,11 +1001,49 @@ function AppCss() {
       @media (max-width: 900px) {
         .wj-grid, .wj-hero-grid, .wj-stat-grid, .wj-form-grid, .wj-info-grid, .wj-diagram-subgrid { grid-template-columns: 1fr !important; }
         .wj-mini-grid { grid-template-columns: 1fr 1fr !important; }
+        .wj-grid > *, .wj-hero-grid > *, .wj-main > *, .wj-form-grid > *, .wj-stat-grid > *, .wj-info-grid > *, .wj-diagram-subgrid > * { min-width: 0; }
+        .wj-main { gap: 14px !important; }
+        .wj-result-section { order: 1; }
+        .wj-diagram-section { order: 2; }
+        .wj-memo-section { order: 3; }
+        .wj-compare-section { order: 4; }
+        .wj-test-section { order: 5; }
       }
       @media (max-width: 560px) {
+        .wj-theme-light, .wj-theme-dark { padding: 10px !important; }
+        .wj-theme-light header, .wj-theme-dark header { padding: 16px !important; margin-bottom: 12px !important; }
+        .wj-hero-grid h1 { font-size: 30px !important; }
+        .wj-hero-grid p { display: none; }
+        .wj-hero-grid > div:last-child { padding: 12px !important; }
+        .wj-grid { gap: 12px !important; }
+        .wj-grid > section, .wj-main > section { padding: 14px !important; }
+        .wj-grid h2, .wj-main h2 { font-size: 18px !important; }
         .wj-mini-grid, .wj-load-item { grid-template-columns: 1fr !important; }
+        .wj-load-item { gap: 6px !important; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel-bg); }
+        .wj-stat-grid { gap: 10px !important; }
+        .wj-stat-grid > div { padding: 12px !important; }
+        .wj-stat-grid > div > div:nth-child(2) { font-size: 22px !important; }
+        .wj-structural-diagrams { padding: 10px !important; }
+        .wj-diagram-header { margin-bottom: 8px !important; }
+        .wj-diagram-header > div:first-child > div:first-child { font-size: 16px !important; }
+        .wj-diagram-header > div:first-child > div:last-child { display: none; }
+        .wj-diagram-panel { padding: 8px !important; }
+        .wj-diagram-panel > div:first-child { margin-bottom: 4px !important; }
+        .wj-diagram-panel svg { max-height: 128px; }
+        .wj-diagram-subgrid { gap: 8px !important; }
+        .wj-diagram-subgrid .wj-diagram-panel svg { max-height: 96px; }
+        .wj-diagram-subgrid .wj-diagram-panel > div:first-child > div:last-child,
+        .wj-diagram-panel > div:last-child { display: none; }
+        .wj-table { min-width: 620px; font-size: 12px; }
+        .wj-table th, .wj-table td { padding: 9px 10px; }
+        input, select, button { font-size: 16px !important; }
       }
-      .wj-table-wrap { overflow-x: auto; }
+      .wj-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+      }
       .wj-table { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 14px; }
       .wj-table th { background: var(--table-head-bg); color: var(--muted); font-size: 12px; text-align: left; padding: 12px 14px; }
       .wj-table td { border-top: 1px solid var(--border); padding: 12px 14px; }
@@ -1086,7 +1124,7 @@ export default function WoodJoistChecker() {
     setMaterialE(String(preset.E));
     setMaterialFb(String(preset.Fb));
     setMaterialFs(String(preset.Fs));
-    if (preset.group === "驩・ｪｨ") {
+    if (preset.group === "鉄骨") {
       setSectionMode("custom");
       setCreepCoefficient("0.0");
     }
@@ -1195,7 +1233,7 @@ export default function WoodJoistChecker() {
             <div style={{ borderRadius: 8, background: "rgba(255,255,255,.10)", padding: 18, border: "1px solid rgba(255,255,255,.14)" }}>
               <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, marginBottom: 14 }}>
                 <button type="button" onClick={() => setTheme("light")} style={{ ...styles.button, background: theme === "light" ? "#f8fafc" : "rgba(255,255,255,.08)", color: theme === "light" ? "#172033" : "white", borderColor: "rgba(255,255,255,.25)" }}>明るい</button>
-                <button type="button" onClick={() => setTheme("dark")} style={{ ...styles.button, background: theme === "dark" ? "#334155" : "rgba(255,255,255,.08)", color: "white", borderColor: "rgba(255,255,255,.25)" }}>繝繝ｼ繧ｯ</button>
+                <button type="button" onClick={() => setTheme("dark")} style={{ ...styles.button, background: theme === "dark" ? "#334155" : "rgba(255,255,255,.08)", color: "white", borderColor: "rgba(255,255,255,.25)" }}>ダーク</button>
               </div>
               <div style={{ color: "#d5dde8", fontSize: 14 }}>現在の判定</div>
               <div style={{ marginTop: 10, display: "flex", gap: 12, alignItems: "center" }}>
@@ -1374,13 +1412,13 @@ export default function WoodJoistChecker() {
             </div>
           </section>
 
-          <main style={{ display: "grid", gap: 20 }}>
-            <section style={styles.panel}>
+          <main className="wj-main" style={{ display: "grid", gap: 20 }}>
+            <section className="wj-diagram-section" style={styles.panel}>
               <h2 style={{ display: "flex", alignItems: "center", gap: 8, margin: "0 0 16px", fontSize: 22, fontWeight: 900 }}><Mark tone="violet">図</Mark>構造図</h2>
               <StructuralDiagrams result={result} b={n(b)} h={n(h)} speciesLabel={selectedMaterialLabel} spanM={n(spanM)} pitchMm={n(pitchMm)} deadLoad={n(deadLoad)} liveLoad={n(liveLoad)} liveLoadLabel={liveLoadLabel} extraLoads={extraLoads} />
             </section>
 
-            <section style={styles.panel}>
+            <section className="wj-result-section" style={styles.panel}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: 12, flexWrap: "wrap" }}>
                 <div>
                   <h2 style={{ display: "flex", alignItems: "center", gap: 8, margin: 0, fontSize: 22, fontWeight: 900 }}><Mark>計</Mark>計算結果</h2>
@@ -1405,7 +1443,7 @@ export default function WoodJoistChecker() {
               </div>
             </section>
 
-            <section style={styles.panel}>
+            <section className="wj-memo-section" style={styles.panel}>
               <h2 style={{ margin: 0, fontSize: 22, fontWeight: 900 }}>計算メモ</h2>
               <div className="wj-info-grid" style={{ display: "grid", gridTemplateColumns: "repeat(4,minmax(0,1fr))", gap: 12, marginTop: 16 }}>
                 <InfoTile title="等分布線荷重" value={`${round(result.lineLoadNmm * 1000, 1)} N/m`} sub={`約 ${round(result.weightKgM, 1)} kgf/m`} />
@@ -1419,7 +1457,7 @@ export default function WoodJoistChecker() {
               </div>
             </section>
 
-            <section style={styles.panel}>
+            <section className="wj-compare-section" style={styles.panel}>
               <h2 style={{ margin: 0, fontSize: 22, fontWeight: 900 }}>断面候補の比較</h2>
               <p style={{ margin: "6px 0 0", color: "var(--muted)", fontSize: 12 }}>同じスパン・荷重条件でプリセット断面を比較</p>
               <div className="wj-table-wrap" style={{ marginTop: 16, border: "1px solid var(--border)", borderRadius: 8, overflow: "hidden" }}>
@@ -1443,7 +1481,7 @@ export default function WoodJoistChecker() {
               </div>
             </section>
 
-            <section style={styles.panel}>
+            <section className="wj-test-section" style={styles.panel}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", gap: 12, flexWrap: "wrap" }}>
                 <div>
                   <h2 style={{ margin: 0, fontSize: 22, fontWeight: 900 }}>セルフテスト</h2>
